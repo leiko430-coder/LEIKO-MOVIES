@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LEIKO MOVIES</title>
+  <style>
+    body {
+      margin: 0;
+      background: #101018;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+    header {
+      background: #08080d;
+      padding: 20px;
+      text-align: center;
+    }
+    header h1 {
+      color: #00d084;
+    }
+    input {
+      padding: 13px;
+      width: 80%;
+      border-radius: 8px;
+      border: none;
+      margin: 15px 0;
+    }
+    h2 { padding: 15px; }
+    .movies {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      padding: 15px;
+    }
+    .movie {
+      background: #222230;
+      padding: 15px;
+      border-radius: 12px;
+      text-align: center;
+    }
+    .poster {
+      background: linear-gradient(135deg,#075c47,#151522);
+      height: 130px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 40px;
+    }
+    button {
+      background: #00d084;
+      border: none;
+      padding: 10px;
+      border-radius: 7px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🎬 LEIKO MOVIES</h1>
+  <p>Fim ak Anime gratis!</p>
+  <input id="search" placeholder="Chèche yon fim...">
+</header>
+
+<h2>🔥 Fim ak Anime</h2>
+
+<div class="movies" id="movies">
+
+  <div class="movie">
+    <div class="poster">🎥</div>
+    <h3>Fim Aksyon</h3>
+    <button onclick="alert('Byento!')">Gade</button>
+  </div>
+
+  <div class="movie">
+    <div class="poster">🍥</div>
+    <h3>Anime</h3>
+    <button onclick="alert('Byento!')">Gade</button>
+  </div>
+
+  <div class="movie">
+    <div class="poster">😂</div>
+    <h3>Komedi</h3>
+    <button onclick="alert('Byento!')">Gade</button>
+  </div>
+
+  <div class="movie">
+    <div class="poster">⭐</div>
+    <h3>Nouvo fim</h3>
+    <button onclick="alert('Byento!')">Gade</button>
+  </div>
+
+</div>
+
+<script>
+document.getElementById("search")
+.addEventListener("input", function() {
+  let value = this.value.toLowerCase();
+
+  document.querySelectorAll(".movie").forEach(movie => {
+    movie.style.display =
+      movie.innerText.toLowerCase().includes(value)
+      ? "block" : "none";
+  });
+});
+</script>
+
+</body>
+</html>
